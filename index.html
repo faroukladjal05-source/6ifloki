@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>6ifloki | متجر ملابس الأطفال</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="overlay" id="overlay" onclick="closeMenu()"></div>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <button class="close-sidebar" onclick="closeMenu()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="sidebar-links">
+            <a href="https://www.facebook.com/share/19qCmMxX7z/" class="sidebar-link"><i class="fa-brands fa-facebook"></i> فيسبوك</a>
+            <a href="https://www.tiktok.com/@6ifloki?_r=1&_t=ZS-98s6n7LbYnQ" class="sidebar-link"><i class="fa-brands fa-tiktok"></i> تيك توك</a>
+            <a href="https://www.instagram.com/6ifloki?igsh=MW4xM3l5Njdwajg1bg==" class="sidebar-link"><i class="fa-brands fa-instagram"></i> انستغرام</a>
+            <a href="https://maps.app.goo.gl/hp8RXPP5vEmw5fgd9?g_st=ac" target="_blank" class="sidebar-link"><i class="fa-solid fa-location-dot"></i> موقع المحل</a>
+        </div>
+        <div class="sidebar-footer">للاستفسار عن اي شيء يمكنك التواصل معنا عبر مواقع التواصل الظاهرة اعلاه</div>
+    </div>
+
+    <header>
+        <button class="header-btn" onclick="openMenu()"><i class="fa-solid fa-bars"></i></button>
+        <img class="logo-header" onclick="nav('home')" src="https://i.ibb.co/FkfLKtH8/Screenshot-2026-08-12-21-41-21-52-92460851df6f172a4592fca41cc2d2e6.jpg" alt="6ifloki">
+        <button class="header-btn" onclick="nav('search')"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </header>
+
+    <main id="home-page" class="page active">
+        <section class="hero">
+            <div class="hero-logo-box"><img class="hero-logo" src="https://i.ibb.co/FkfLKtH8/Screenshot-2026-08-12-21-41-21-52-92460851df6f172a4592fca41cc2d2e6.jpg"></div>
+            <button class="shop-btn" onclick="scrollDown()"><i class="fa-solid fa-arrow-left"></i> تسوق الآن</button>
+        </section>
+
+        <h2 class="section-title">أقسام المتجر</h2>
+        <div class="categories-wrap">
+            <div class="categories">
+                <div class="category-item" onclick="cat(0)"><div class="category-circle"><img src="https://i.ibb.co/7dqV3ZT8/image-3daee1b7.png"></div><span>ملابس اطفال</span></div>
+                <div class="category-item" onclick="cat(1)"><div class="category-circle"><img src="https://i.ibb.co/qLYV8SCv/image-de9d19ab.png"></div><span>ڨرونيار</span></div>
+                <div class="category-item" onclick="cat(2)"><div class="category-circle"><img src="https://i.ibb.co/607kkT9H/image-56698210.png"></div><span>حقائب</span></div>
+                <div class="category-item" onclick="cat(3)"><div class="category-circle"><img src="https://i.ibb.co/KzVKs1s5/image-cb27672.png"></div><span>جوارب واحذية</span></div>
+                <div class="category-item" onclick="cat(4)"><div class="category-circle"><img src="https://i.ibb.co/spvDLG2k/image-740a329a.png"></div><span>قفازات</span></div>
+                <div class="category-item" onclick="cat(5)"><div class="category-circle"><img src="https://i.ibb.co/6JPxHSn6/image-671e9fc.png"></div><span>قبعات</span></div>
+                <div class="category-item" onclick="cat(6)"><div class="category-circle"><img src="https://i.ibb.co/m1Z9WRf/1786978367429.png"></div><span>كاسكات</span></div>
+                <div class="category-item" onclick="cat(7)"><div class="category-circle"><img src="https://i.ibb.co/Y4mY0gr0/image-c5f00338.png"></div><span>مستلزمات العناية</span></div>
+                <div class="category-item" onclick="cat(8)"><div class="category-circle"><img src="https://i.ibb.co/WNMSycvQ/image-ac493faf.png"></div><span>مستلزمات الاكل والارضاع</span></div>
+                <div class="category-item" onclick="cat(9)"><div class="category-circle"><img src="https://i.ibb.co/4RFGrsFk/1786978497832.jpg"></div><span>سوسات وعضاضات</span></div>
+                <div class="category-item" onclick="cat(10)"><div class="category-circle"><img src="https://i.ibb.co/C5V75yzP/1786982181794.png"></div><span>عطور</span></div>
+                <div class="category-item" onclick="cat(11)"><div class="category-circle"><img src="https://i.ibb.co/nNZvbZ8F/image-94d5edf1.png"></div><span>فوطة استحمام</span></div>
+                <div class="category-item" onclick="cat(12)"><div class="category-circle"><img src="https://i.ibb.co/4wvSKcFJ/image-906aeed6.png"></div><span>العاب</span></div>
+                <div class="category-item" onclick="cat(13)"><div class="category-circle"><img src="https://i.ibb.co/Kc3ZTK40/image-448ffb68.png"></div><span>افرشة</span></div>
+            </div>
+        </div>
+
+        <section class="hscroll-section" id="offers-section">
+            <h2 class="section-title">عروض وخصومات 🔥</h2>
+            <div class="hscroll-wrap"><div class="hscroll" id="offers-products"></div></div>
+        </section>
+
+        <section class="hscroll-section" id="bestsellers-section">
+            <h2 class="section-title">الأكثر مبيعاً ⭐</h2>
+            <div class="hscroll-wrap"><div class="hscroll" id="bestsellers-products"></div></div>
+        </section>
+
+        <section class="hscroll-section" id="new-section">
+            <h2 class="section-title">وصلت حديثاً 🆕</h2>
+            <div class="hscroll-wrap"><div class="hscroll" id="new-products"></div></div>
+        </section>
+
+        <h2 class="section-title" id="products-title">جميع المنتجات</h2>
+        <div class="products-grid" id="home-products"></div>
+        <div class="pagination" id="pagination"></div>
+    </main>
+
+    <main id="kids-sub-page" class="page">
+        <div class="page-header">
+            <button class="back-btn" onclick="nav('home')"><i class="fa-solid fa-arrow-right"></i></button>
+            <h2 class="page-title">ملابس اطفال</h2>
+        </div>
+        <div class="subcat-grid">
+            <div class="subcat-card" onclick="kidsSubcat('أولاد')">
+                <div class="subcat-icon"><img src="https://i.ibb.co/ynp7s2Nj/image-48959cee.png"></div>
+                <span>ملابس أولاد</span>
+            </div>
+            <div class="subcat-card" onclick="kidsSubcat('بنات')">
+                <div class="subcat-icon"><img src="https://i.ibb.co/chB9vwQf/image-8de38a11.png"></div>
+                <span>ملابس بنات</span>
+            </div>
+        </div>
+    </main>
+
+    <main id="category-page" class="page">
+        <div class="page-header">
+            <button class="back-btn" onclick="categoryBack()"><i class="fa-solid fa-arrow-right"></i></button>
+            <h2 class="page-title" id="cat-title">القسم</h2>
+        </div>
+        <div class="products-grid" id="cat-products"></div>
+    </main>
+
+    <main id="search-page" class="page">
+        <div class="page-header">
+            <button class="back-btn" onclick="nav('home')"><i class="fa-solid fa-arrow-right"></i></button>
+            <h2 class="page-title">البحث</h2>
+        </div>
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="ابحث هنا..." onkeyup="doSearch()">
+            <button onclick="doSearch()"><i class="fa-solid fa-search"></i></button>
+        </div>
+        <div class="products-grid" id="search-results"></div>
+    </main>
+
+    <main id="favorites-page" class="page">
+        <div class="page-header">
+            <button class="back-btn" onclick="nav('home')"><i class="fa-solid fa-arrow-right"></i></button>
+            <h2 class="page-title">المفضلة</h2>
+        </div>
+        <div class="products-grid" id="favorites-products"></div>
+    </main>
+
+    <main id="cart-page" class="page">
+        <div class="page-header">
+            <button class="back-btn" onclick="nav('home')"><i class="fa-solid fa-arrow-right"></i></button>
+            <h2 class="page-title">السلة</h2>
+        </div>
+        <div class="cart-list" id="cart-list"></div>
+        <div class="cart-summary" id="cart-summary"></div>
+    </main>
+
+    <main id="detail-page" class="page">
+        <div class="page-header" style="background:#fff;">
+            <button class="back-btn" onclick="goBackFromDetail()"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="detail-body">
+            <div class="detail-img-wrap">
+                <img class="detail-img zoomable" id="detail-img" onclick="openLightbox()">
+            </div>
+            <div class="detail-content">
+                <div class="detail-title-row">
+                    <h1 class="detail-title" id="detail-title"></h1>
+                    <button class="detail-fav-btn" id="detail-fav-btn" onclick="toggleFavoriteDetail()"><i class="fa-solid fa-heart"></i></button>
+                </div>
+                <div class="detail-price" id="detail-price"></div>
+                <div class="detail-material" id="detail-material"></div>
+
+                <div id="colors-block">
+                    <div class="detail-label">اللون</div>
+                    <div class="color-options" id="detail-colors"></div>
+                </div>
+
+                <div class="detail-label">المقاس</div>
+                <div class="size-options" id="detail-sizes"></div>
+
+                <div class="detail-label">الكمية</div>
+                <div class="qty-row">
+                    <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                    <div class="qty-value" id="qty-value">1</div>
+                    <button class="qty-btn" onclick="changeQty(1)">+</button>
+                </div>
+            </div>
+        </div>
+        <div class="order-bar">
+            <button class="cart-btn" onclick="addToCart()"><i class="fa-solid fa-bag-shopping"></i> أضف للسلة</button>
+            <button class="order-btn" onclick="sendOrder()"><i class="fa-brands fa-whatsapp"></i> اطلب الآن</button>
+        </div>
+    </main>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+        <img id="lightbox-img" src="">
+    </div>
+
+    <nav class="bottom-nav">
+        <button class="nav-item active" id="btn-home" onclick="nav('home')"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
+        <button class="nav-item" id="btn-favorites" onclick="nav('favorites')"><i class="fa-solid fa-heart"></i><span>المفضلة</span></button>
+        <button class="nav-item" id="btn-cart" onclick="nav('cart')"><i class="fa-solid fa-bag-shopping"></i><span>السلة</span></button>
+    </nav>
+
+    <script src="products.js"></script>
+    <script src="products-2.js"></script>
+    <script src="products-3.js"></script>
+    <script src="products-4.js"></script>
+    <script src="products-5.js"></script>
+    <script src="products-6.js"></script>
+    <script src="app-core.js"></script>
+    <script src="app-detail.js"></script>
+    <script src="app-favcart.js"></script>
+</body>
+</html>

@@ -1,10 +1,12 @@
 var catsList = ["ملابس اطفال","ڨرونيار","ڨماط","حقائب","جوارب واحذية","قفازات","قبعات","كاسكات","مستلزمات العناية","مستلزمات الاكل والارضاع","سوسات وعضاضات","عطور","فوطة استحمام","العاب","افرشة"];
 
 // رقم واتساب المتجر - رقم مؤقت، بدله برقمك الحقيقي (بصيغة دولية بلا + وبلا أصفار زايدة، مثال جزائري: 2136xxxxxxxx)
-var WHATSAPP_NUMBER = "213000000000";
+var WHATSAPP_NUMBER = "213561568803";
 
 var lastListPage = 'home';
 var categoryBackTarget = 'home';
+var checkoutBackTarget = 'home';
+var pendingOrderMessage = null;
 var currentProduct = null;
 var selectedColorIndex = 0;
 var selectedSize = null;

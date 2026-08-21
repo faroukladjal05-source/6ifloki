@@ -125,7 +125,7 @@ function changeCartQty(index, delta) {
 function checkoutCart() {
     if(cart.length === 0) return;
 
-    var msg = 'مرحباً، أريد طلب المنتجات التالية:\n\n';
+    var msg = '🛒 *طلب من السلة*\n\n';
     var total = 0;
     for(var i=0; i<cart.length; i++) {
         var it = cart[i];
@@ -139,8 +139,9 @@ function checkoutCart() {
     msg += '——————————\n';
     msg += '💵 الإجمالي الكلي: ' + formatPrice(total) + ' دج';
 
-    var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
-    window.open(url, '_blank');
+    pendingOrderMessage = msg;
+    checkoutBackTarget = 'cart';
+    nav('checkout');
 }
 
 // ---------- طلب مباشر من صفحة المنتج ----------
@@ -155,15 +156,49 @@ function sendOrder() {
     }
 
     var colorText = p.colors.length > 1 ? p.colors[selectedColorIndex].name : '';
-    var msg = 'مرحباً، أريد طلب المنتج التالي:\n';
+    var msg = '🛍️ *طلب منتج*\n\n';
     msg += '📦 ' + p.name + '\n';
     if(colorText) msg += '🎨 اللون: ' + colorText + '\n';
     msg += '📏 المقاس: ' + selectedSize + '\n';
     msg += '🔢 الكمية: ' + currentQty + '\n';
     msg += '💰 السعر: ' + formatPrice(p.price) + ' دج للقطعة';
 
-    var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+    pendingOrderMessage = msg;
+    checkoutBackTarget = 'detail';
+    nav('checkout');
+}
+
+// ---------- صفحة معلومات الطلب ----------
+
+function confirmCheckoutOrder() {
+    if(!pendingOrderMessage) return;
+
+    var firstName = document.getElementById('checkout-firstname').value.trim();
+    var lastName = document.getElementById('checkout-lastname').value.trim();
+    var province = document.getElementById('checkout-province').value.trim();
+    var district = document.getElementById('checkout-district').value.trim();
+    var phone = document.getElementById('checkout-phone').value.trim();
+
+    if(!firstName || !lastName || !province || !district || !phone) {
+        alert('الرجاء تعبئة جميع الحقول قبل تأكيد الطلب');
+        return;
+    }
+
+    var customerInfo = '👤 *معلومات الزبون*\n';
+    customerInfo += 'الاسم: ' + firstName + '\n';
+    customerInfo += 'اللقب: ' + lastName + '\n';
+    customerInfo += 'الولاية: ' + province + '\n';
+    customerInfo += 'الدائرة/البلدية: ' + district + '\n';
+    customerInfo += 'رقم الهاتف: ' + phone + '\n\n';
+    customerInfo += '——————————\n\n';
+
+    var fullMsg = customerInfo + pendingOrderMessage;
+    var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(fullMsg);
     window.open(url, '_blank');
+}
+
+function goBackFromCheckout() {
+    nav(checkoutBackTarget);
 }
 
 renderHomeSections();

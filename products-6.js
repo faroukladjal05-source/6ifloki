@@ -193,5 +193,16 @@ prods.push(
         colors: [
             { name: "اللون الأساسي", img: "https://i.ibb.co/PzmV4CtY/1787004752070.png" }
         ]
+    },
+    {
+        id: 84,
+        name: "وسادة الرضاعة",
+        price: 135000,
+        cat: "افرشة",
+        material: "قطن 100%",
+        sizes: ["مقاس واحد"],
+        colors: [
+            { name: "اللون الأساسي", img: "https://i.ibb.co/twQ2XJ1C/1787174226542.png" }
+        ]
     }
 );

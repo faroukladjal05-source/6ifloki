@@ -134,7 +134,8 @@ function checkoutCart() {
         if(it.color) msg += '🎨 اللون: ' + it.color + '\n';
         msg += '📏 المقاس: ' + it.size + '\n';
         msg += '🔢 الكمية: ' + it.qty + '\n';
-        msg += '💰 السعر: ' + formatPrice(it.price) + ' دج للقطعة\n\n';
+        msg += '💰 السعر: ' + formatPrice(it.price) + ' دج للقطعة\n';
+        msg += '🖼️ الصورة: ' + it.img + '\n\n';
     }
     msg += '——————————\n';
     msg += '💵 الإجمالي الكلي: ' + formatPrice(total) + ' دج';
@@ -156,12 +157,14 @@ function sendOrder() {
     }
 
     var colorText = p.colors.length > 1 ? p.colors[selectedColorIndex].name : '';
+    var productImg = p.colors[selectedColorIndex].img;
     var msg = '🛍️ *طلب منتج*\n\n';
     msg += '📦 ' + p.name + '\n';
     if(colorText) msg += '🎨 اللون: ' + colorText + '\n';
     msg += '📏 المقاس: ' + selectedSize + '\n';
     msg += '🔢 الكمية: ' + currentQty + '\n';
-    msg += '💰 السعر: ' + formatPrice(p.price) + ' دج للقطعة';
+    msg += '💰 السعر: ' + formatPrice(p.price) + ' دج للقطعة\n';
+    msg += '🖼️ الصورة: ' + productImg;
 
     pendingOrderMessage = msg;
     checkoutBackTarget = 'detail';
@@ -177,9 +180,10 @@ function confirmCheckoutOrder() {
     var lastName = document.getElementById('checkout-lastname').value.trim();
     var province = document.getElementById('checkout-province').value.trim();
     var district = document.getElementById('checkout-district').value.trim();
+    var neighborhood = document.getElementById('checkout-neighborhood').value.trim();
     var phone = document.getElementById('checkout-phone').value.trim();
 
-    if(!firstName || !lastName || !province || !district || !phone) {
+    if(!firstName || !lastName || !province || !district || !neighborhood || !phone) {
         alert('الرجاء تعبئة جميع الحقول قبل تأكيد الطلب');
         return;
     }
@@ -189,6 +193,7 @@ function confirmCheckoutOrder() {
     customerInfo += 'اللقب: ' + lastName + '\n';
     customerInfo += 'الولاية: ' + province + '\n';
     customerInfo += 'الدائرة/البلدية: ' + district + '\n';
+    customerInfo += 'الحي/رقم السكن: ' + neighborhood + '\n';
     customerInfo += 'رقم الهاتف: ' + phone + '\n\n';
     customerInfo += '——————————\n\n';
 

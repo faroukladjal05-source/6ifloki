@@ -116,7 +116,7 @@ prods.push(
         name: "ڨماط أطفال (متوفر بعدة ألوان)",
         price: 95000,
         cat: "ڨماط",
-        material: "قطن 100%",
+        material: "",
         sizes: ["مقاس واحد"],
         colors: [
             { name: "اللون الأساسي", img: "https://i.ibb.co/LzKwm1LM/1786969829500.png" }
@@ -181,28 +181,6 @@ prods.push(
         sizes: ["6 أشهر", "9 أشهر", "12 أشهر", "18 أشهر", "24 أشهر"],
         colors: [
             { name: "اللون الأساسي", img: "https://i.ibb.co/xq63Q2mN/1786977196524.png" }
-        ]
-    },
-    {
-        id: 83,
-        name: 'ڨرونيار "دب" (2 قطع)',
-        price: 145000,
-        cat: "ڨرونيار",
-        material: "قطن 100%",
-        sizes: ["مقاس واحد"],
-        colors: [
-            { name: "اللون الأساسي", img: "https://i.ibb.co/PzmV4CtY/1787004752070.png" }
-        ]
-    },
-    {
-        id: 84,
-        name: "وسادة الرضاعة",
-        price: 135000,
-        cat: "افرشة",
-        material: "قطن 100%",
-        sizes: ["مقاس واحد"],
-        colors: [
-            { name: "اللون الأساسي", img: "https://i.ibb.co/twQ2XJ1C/1787174226542.png" }
         ]
     }
 );
